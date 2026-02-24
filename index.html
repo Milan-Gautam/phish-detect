@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishDetect · Check any link</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <span>PhishDetect</span>
+            </div>
+            <div class="badge">beta</div>
+        </header>
+
+        <main class="main">
+            <!-- Input Section -->
+            <section class="input-section">
+                <h1 class="title">Check if a link is safe</h1>
+                <p class="subtitle">Paste any URL to analyze it for phishing indicators</p>
+                
+                <div class="input-wrapper">
+                    <input 
+                        type="url" 
+                        id="urlInput" 
+                        class="url-input"
+                        placeholder="https://example.com"
+                        autocomplete="off"
+                        spellcheck="false"
+                    />
+                    <button id="checkBtn" class="check-btn">
+                        <span>Check Link</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </div>
+
+                <div class="examples">
+                    <span class="examples-label">Try an example:</span>
+                    <div class="example-buttons">
+                        <button class="example-btn" data-url="https://google.com">google.com</button>
+                        <button class="example-btn" data-url="http://paypal-verification.secure-login.com">suspicious paypal</button>
+                        <button class="example-btn" data-url="https://bit.ly/3example">shortened link</button>
+                        <button class="example-btn" data-url="http://192.168.1.1/login">ip address</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p class="loading-text">Analyzing link...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="results" class="results-section hidden">
+                <!-- Result Card -->
+                <div class="result-card">
+                    <div class="result-header">
+                        <div id="resultIcon" class="result-icon"></div>
+                        <div>
+                            <h2 id="resultTitle" class="result-title"></h2>
+                            <p id="resultSubtitle" class="result-subtitle"></p>
+                        </div>
+                    </div>
+
+                    <!-- Risk Meter -->
+                    <div class="risk-meter">
+                        <div class="risk-header">
+                            <span class="risk-label">Risk Score</span>
+                            <span id="riskScore" class="risk-score">0%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Details -->
+                    <div class="analysis-details">
+                        <h3 class="details-title">Analysis Details</h3>
+                        <div id="checksList" class="checks-list"></div>
+                    </div>
+
+                    <!-- Recommendation -->
+                    <div id="recommendation" class="recommendation-box"></div>
+                </div>
+            </section>
+
+            <!-- Error State -->
+            <div id="error" class="error-state hidden">
+                <div class="error-icon">⚠️</div>
+                <h3 class="error-title">Invalid URL</h3>
+                <p class="error-message">Please enter a valid URL to check</p>
+                <button class="error-btn" onclick="resetApp()">Try Again</button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>This tool checks for common phishing patterns • Always verify sensitive links</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
